@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华师经纪 · 师资搜索平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F8F6F2;
+  --bg-card: #FFFFFF;
+  --bg-dark: #0F172A;
+  --text: #1E293B;
+  --text-secondary: #64748B;
+  --text-light: #94A3B8;
+  --accent: #B8860B;
+  --accent-light: #D4A843;
+  --accent-dim: rgba(184, 134, 11, 0.08);
+  --border: #E8E5DF;
+  --border-light: #F0EDE7;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 24px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 12px 48px rgba(15, 23, 42, 0.08);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ========== HERO ========== */
+.hero {
+  background: var(--bg-dark);
+  padding: 64px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(212, 168, 67, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(184, 134, 11, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212, 168, 67, 0.12);
+  border: 1px solid rgba(212, 168, 67, 0.25);
+  color: var(--accent-light);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+}
+
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--accent-light);
+  border-radius: 50%;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', 'Noto Sans SC', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 400;
+  color: #FFFFFF;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
+}
+
+.hero h1 .accent {
+  color: var(--accent-light);
+}
+
+.hero-subtitle {
+  color: var(--text-light);
+  font-size: 17px;
+  font-weight: 300;
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+/* ========== SEARCH BAR ========== */
+.search-section {
+  max-width: 1280px;
+  margin: -32px auto 0;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+
+.search-wrapper {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 32px;
+  border: 1px solid var(--border);
+}
+
+.search-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-input-wrap {
+  flex: 1;
+  min-width: 260px;
+  position: relative;
+}
+
+.search-input-wrap .icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+  font-size: 18px;
+}
+
+.search-input-wrap input {
+  width: 100%;
+  padding: 14px 16px 14px 46px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  transition: var(--transition);
+  outline: none;
+}
+
+.search-input-wrap input:focus {
+  border-color: var(--accent);
+  background: #FFF;
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.search-input-wrap input::placeholder {
+  color: var(--text-light);
+}
+
+.filter-select {
+  padding: 14px 36px 14px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg);
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  min-width: 160px;
+}
+
+.filter-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.price-range-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-range-group input {
+  width: 90px;
+  padding: 14px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.price-range-group input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.price-range-group span {
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.btn-reset {
+  padding: 14px 20px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-reset:hover {
+  background: var(--bg-dark);
+  color: #FFF;
+  border-color: var(--bg-dark);
+}
+
+/* ========== STATS BAR ========== */
+.stats-bar {
+  max-width: 1280px;
+  margin: 24px auto 0;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.result-count {
+  font-size: 15px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.result-count strong {
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+
+.sort-btns {
+  display: flex;
+  gap: 4px;
+}
+
+.sort-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #FFF;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.sort-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sort-btn.active {
+  background: var(--bg-dark);
+  color: #FFF;
+  border-color: var(--bg-dark);
+}
+
+/* ========== CATEGORY TAGS ========== */
+.category-tags {
+  max-width: 1280px;
+  margin: 16px auto 0;
+  padding: 0 24px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cat-tag {
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 12.5px;
+  font-family: inherit;
+  color: var(--text-secondary);
+  background: #FFF;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.cat-tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.cat-tag.active {
+  background: var(--accent);
+  color: #FFF;
+  border-color: var(--accent);
+}
+
+/* ========== GRID ========== */
+.grid-section {
+  max-width: 1280px;
+  margin: 24px auto 64px;
+  padding: 0 24px;
+}
+
+.teacher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
+
+/* ========== TEACHER CARD ========== */
+.teacher-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.teacher-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.teacher-card:hover {
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.teacher-card:hover::before {
+  opacity: 1;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.card-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+
+.card-price {
+  font-family: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-dim);
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+
+.card-meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.card-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.card-meta-item .meta-icon {
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+.card-meta-item .meta-label {
+  color: var(--text-light);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-meta-item .meta-value {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.card-section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-light);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.card-background {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-expertise {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.expertise-tag {
+  font-size: 11.5px;
+  padding: 3px 10px;
+  background: var(--bg);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.expertise-tag.highlight {
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ========== EMPTY STATE ========== */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.empty-state .empty-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+  opacity: 0.4;
+}
+
+.empty-state h3 {
+  font-size: 20px;
+  color: var(--text);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.empty-state p {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.footer-brand span {
+  color: var(--accent);
+}
+
+.footer-info {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.footer-info a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footer-info a:hover {
+  color: var(--accent);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .hero {
+    padding: 40px 0 56px;
+  }
+
+  .search-wrapper {
+    padding: 20px;
+  }
+
+  .search-row {
+    flex-direction: column;
+  }
+
+  .filter-select, .price-range-group input {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .price-range-group {
+    width: 100%;
+  }
+
+  .price-range-group input {
+    flex: 1;
+  }
+
+  .teacher-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .stats-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.teacher-card {
+  animation: fadeInUp 0.4s ease both;
+}
+
+.teacher-card:nth-child(1) { animation-delay: 0.02s; }
+.teacher-card:nth-child(2) { animation-delay: 0.04s; }
+.teacher-card:nth-child(3) { animation-delay: 0.06s; }
+.teacher-card:nth-child(4) { animation-delay: 0.08s; }
+.teacher-card:nth-child(5) { animation-delay: 0.10s; }
+.teacher-card:nth-child(6) { animation-delay: 0.12s; }
+.teacher-card:nth-child(7) { animation-delay: 0.14s; }
+.teacher-card:nth-child(8) { animation-delay: 0.16s; }
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-light); }
+
+/* ========== SELECTION ========== */
+::selection {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      华师经纪 · 师资库
+    </div>
+    <h1>发现<span class="accent">卓越讲师</span><br>赋能企业成长</h1>
+    <p class="hero-subtitle">
+      汇聚 592 位资深讲师，覆盖 21 大专业领域，
+      为企业培训提供精准、高效的师资匹配服务。
+    </p>
+  </div>
+</header>
+
+<!-- SEARCH -->
+<section class="search-section">
+  <div class="search-wrapper">
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <span class="icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜索讲师姓名、专长领域、工作背景..." autocomplete="off">
+      </div>
+      <select class="filter-select" id="categoryFilter">
+        <option value="">全部分类</option>
+      </select>
+      <select class="filter-select" id="locationFilter">
+        <option value="">全部地区</option>
+      </select>
+      <div class="price-range-group">
+        <input type="number" id="priceMin" placeholder="最低" min="0" step="500">
+        <span>—</span>
+        <input type="number" id="priceMax" placeholder="最高" min="0" step="500">
+        <span>元/天</span>
+      </div>
+      <button class="btn-reset" id="btnReset">✕ 清除</button>
+    </div>
+  </div>
+</section>
+
+<!-- STATS & SORT -->
+<div class="stats-bar">
+  <div class="result-count" id="resultCount"></div>
+  <div class="sort-btns">
+    <button class="sort-btn active" data-sort="default">综合排序</button>
+    <button class="sort-btn" data-sort="price-asc">价格 ↑</button>
+    <button class="sort-btn" data-sort="price-desc">价格 ↓</button>
+  </div>
+</div>
+
+<!-- CATEGORY TAGS -->
+<div class="category-tags" id="categoryTags"></div>
+
+<!-- RESULTS -->
+<section class="grid-section">
+  <div class="teacher-grid" id="teacherGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">华师<span>·</span>经纪</div>
+    <div class="footer-info">
+      <a href="http://www.huashijingji.com" target="_blank">www.huashijingji.com</a>
+      &nbsp;·&nbsp; 0755-23088556
+      &nbsp;·&nbsp; hsjj@huashijingji.com
+      &nbsp;·&nbsp; 成就讲师 · 帮助企业 · 教育兴国
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============ DATA LOADING ============
+let allTeachers = [];
+let currentSort = 'default';
+let currentCategory = '';
+let currentLocation = '';
+let currentSearch = '';
+let priceMin = 0;
+let priceMax = Infinity;
+
+async function loadData() {
+  try {
+    const resp = await fetch('teachers.json');
+    allTeachers = await resp.json();
+    initFilters();
+    render();
+  } catch (e) {
+    document.getElementById('teacherGrid').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📡</div>
+        <h3>数据加载失败</h3>
+        <p>请检查 teachers.json 文件是否存在</p>
+      </div>`;
+  }
+}
+
+// ============ FILTER INIT ============
+function initFilters() {
+  // Categories
+  const cats = [...new Set(allTeachers.map(t => t.category))].sort();
+  const catFilter = document.getElementById('categoryFilter');
+  cats.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c;
+    opt.textContent = c;
+    catFilter.appendChild(opt);
+  });
+
+  // Category tags
+  const tagsContainer = document.getElementById('categoryTags');
+  tagsContainer.innerHTML = '';
+  cats.forEach(c => {
+    const count = allTeachers.filter(t => t.category === c).length;
+    const tag = document.createElement('button');
+    tag.className = 'cat-tag';
+    tag.textContent = `${c} (${count})`;
+    tag.addEventListener('click', () => {
+      const isActive = tag.classList.contains('active');
+      document.querySelectorAll('.cat-tag').forEach(t => t.classList.remove('active'));
+      if (!isActive) {
+        tag.classList.add('active');
+        currentCategory = c;
+        document.getElementById('categoryFilter').value = c;
+      } else {
+        currentCategory = '';
+        document.getElementById('categoryFilter').value = '';
+      }
+      applyFilters();
+    });
+    tagsContainer.appendChild(tag);
+  });
+
+  // Locations
+  const locs = [...new Set(allTeachers.map(t => t.location))].filter(l => l !== '待定').sort();
+  const locFilter = document.getElementById('locationFilter');
+  locs.forEach(l => {
+    const opt = document.createElement('option');
+    opt.value = l;
+    opt.textContent = l;
+    locFilter.appendChild(opt);
+  });
+}
+
+// ============ FILTER LOGIC ============
+function getFilteredTeachers() {
+  return allTeachers.filter(t => {
+    // Category
+    if (currentCategory && t.category !== currentCategory) return false;
+    // Location
+    if (currentLocation && t.location !== currentLocation) return false;
+    // Price range
+    if (t.price < priceMin || t.price > priceMax) return false;
+    // Text search
+    if (currentSearch) {
+      const q = currentSearch.toLowerCase();
+      const haystack = `${t.name} ${t.expertise} ${t.background} ${t.category} ${t.location}`.toLowerCase();
+      if (!haystack.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function sortTeachers(teachers) {
+  switch (currentSort) {
+    case 'price-asc':
+      return [...teachers].sort((a, b) => a.price - b.price);
+    case 'price-desc':
+      return [...teachers].sort((a, b) => b.price - a.price);
+    default:
+      // Default: category order then price desc
+      return [...teachers].sort((a, b) => {
+        const catOrder = [...new Set(allTeachers.map(t => t.category))];
+        const catA = catOrder.indexOf(a.category);
+        const catB = catOrder.indexOf(b.category);
+        if (catA !== catB) return catA - catB;
+        return b.price - a.price;
+      });
+  }
+}
+
+// ============ RENDER ============
+function render() {
+  let filtered = getFilteredTeachers();
+  filtered = sortTeachers(filtered);
+
+  // Update count
+  document.getElementById('resultCount').innerHTML =
+    `共找到 <strong>${filtered.length}</strong> 位讲师`;
+
+  // Highlight expertise matching search
+  const searchTerms = currentSearch ? currentSearch.toLowerCase().split(/\s+/).filter(Boolean) : [];
+
+  const grid = document.getElementById('teacherGrid');
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔎</div>
+        <h3>未找到匹配的讲师</h3>
+        <p>试试调整筛选条件或搜索其他关键词</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((t, i) => {
+    const expertiseList = t.expertise.split(/[/、,，]/).map(e => e.trim()).filter(Boolean).slice(0, 6);
+    const expertiseTags = expertiseList.map(e => {
+      const isHighlight = searchTerms.some(term => e.toLowerCase().includes(term));
+      return `<span class="expertise-tag${isHighlight ? ' highlight' : ''}">${e}</span>`;
+    }).join('');
+
+    return `
+    <div class="teacher-card" style="animation-delay: ${Math.min(i * 0.015, 0.3)}s">
+      <div class="card-header">
+        <div class="card-name">${t.name}</div>
+        <div class="card-price">¥${t.price.toLocaleString()}/天</div>
+      </div>
+      <div class="card-meta">
+        <div class="card-meta-item">
+          <span class="meta-icon">📍</span>
+          <span class="meta-value">${t.location}</span>
+        </div>
+        <div class="card-meta-item">
+          <span class="meta-label">分类</span>
+          <span class="meta-value">${t.category}</span>
+        </div>
+      </div>
+      <div class="card-section-label">工作背景</div>
+      <div class="card-background" title="${escapeHtml(t.background)}">${escapeHtml(t.background) || '暂无'}</div>
+      <div class="card-section-label">主讲领域</div>
+      <div class="card-expertise">${expertiseTags}</div>
+    </div>`;
+  }).join('');
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ============ APPLY FILTERS ============
+function applyFilters() {
+  currentSearch = document.getElementById('searchInput').value.trim();
+  currentCategory = document.getElementById('categoryFilter').value;
+  currentLocation = document.getElementById('locationFilter').value;
+
+  const pMin = parseInt(document.getElementById('priceMin').value) || 0;
+  const pMax = parseInt(document.getElementById('priceMax').value) || Infinity;
+  priceMin = pMin;
+  priceMax = pMax;
+
+  // Sync category tags
+  document.querySelectorAll('.cat-tag').forEach(tag => {
+    const tagCat = tag.textContent.replace(/\s*\(\d+\)\s*/, '').trim();
+    tag.classList.toggle('active', tagCat === currentCategory);
+  });
+
+  render();
+}
+
+// ============ EVENT LISTENERS ============
+let debounceTimer;
+document.getElementById('searchInput').addEventListener('input', () => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(applyFilters, 200);
+});
+
+document.getElementById('categoryFilter').addEventListener('change', () => {
+  currentCategory = document.getElementById('categoryFilter').value;
+  applyFilters();
+});
+
+document.getElementById('locationFilter').addEventListener('change', () => {
+  currentLocation = document.getElementById('locationFilter').value;
+  applyFilters();
+});
+
+document.getElementById('priceMin').addEventListener('input', debounce(applyFilters, 400));
+document.getElementById('priceMax').addEventListener('input', debounce(applyFilters, 400));
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('categoryFilter').value = '';
+  document.getElementById('locationFilter').value = '';
+  document.getElementById('priceMin').value = '';
+  document.getElementById('priceMax').value = '';
+  currentSearch = '';
+  currentCategory = '';
+  currentLocation = '';
+  priceMin = 0;
+  priceMax = Infinity;
+  document.querySelectorAll('.cat-tag').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('[data-sort="default"]').classList.add('active');
+  currentSort = 'default';
+  applyFilters();
+});
+
+// Sort buttons
+document.querySelectorAll('.sort-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentSort = btn.dataset.sort;
+    render();
+  });
+});
+
+// Keyboard shortcut: / to focus search
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement === document.body) {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+
+function debounce(fn, ms) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+}
+
+// ============ INIT ============
+loadData();
+</script>
+
+</body>
+</html>
